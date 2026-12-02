@@ -9,20 +9,27 @@ import edu.wpi.first.math.util.Units;
 import edu.wpi.first.math.Matrix;
 
 public final class VisionConstants {
-  public static final String kFrontCameraName = "FrontCamera";
-  public static final String kLeftCameraName = "LeftCamera";
+  public static final String kCamera0Name = "FrontCamera";
+  public static final String kCamera1Name = "RightCamera";
+  public static final String kCamera2Name = "RearCamera";
 
-  public static final Transform3d kRobotToCamFront = new Transform3d(
-      Units.inchesToMeters(0.0),
-      Units.inchesToMeters(0.0),
-      Units.inchesToMeters(0.0),
+  public static final Transform3d kRobotToCam0 = new Transform3d(
+      Units.inchesToMeters(4.5),
+      Units.inchesToMeters(17.75),
+      Units.inchesToMeters(4.0),
       new Rotation3d(0.0, 0.0, 0.0));
 
-  public static final Transform3d kRobotToCamLeft = new Transform3d(
+  public static final Transform3d kRobotToCam1 = new Transform3d(
+      Units.inchesToMeters(6.5),
+      Units.inchesToMeters(17.75),
       Units.inchesToMeters(0.0),
-      Units.inchesToMeters(0.0),
-      Units.inchesToMeters(0.0),
-      new Rotation3d(0.0, 0.0, 0.0));
+      new Rotation3d(0.0, Units.degreesToRadians(270), 0.0));
+
+  public static final Transform3d kRobotToCam2 = new Transform3d(
+      Units.inchesToMeters(4.5),
+      Units.inchesToMeters(17.75),
+      Units.inchesToMeters(7.0),
+      new Rotation3d(0.0, Units.degreesToRadians(180), 0.0));
 
   public static final Matrix<N3, N1> kSingleTagStdDevs = VecBuilder.fill(4, 4, 8);
   public static final Matrix<N3, N1> kMultiTagStdDevs = VecBuilder.fill(0.5, 0.5, 1);

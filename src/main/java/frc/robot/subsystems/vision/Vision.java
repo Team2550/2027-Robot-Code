@@ -18,16 +18,23 @@ import edu.wpi.first.wpilibj.Alert.AlertType;
 import edu.wpi.first.math.geometry.Pose2d;
 
 public class Vision extends SubsystemBase {
-  PhotonCamera Camera0 = new PhotonCamera(VisionConstants.kFrontCameraName);
-  PhotonCamera Camera1 = new PhotonCamera(VisionConstants.kLeftCameraName);
+  PhotonCamera Camera0 = new PhotonCamera(VisionConstants.kCamera0Name);
+  PhotonCamera Camera1 = new PhotonCamera(VisionConstants.kCamera1Name);
+  PhotonCamera Camera2 = new PhotonCamera(VisionConstants.kCamera2Name);
   PhotonPoseEstimator photonEstimator0 = new PhotonPoseEstimator(FieldConstants.kTagLayout,
-      VisionConstants.kRobotToCamFront);
+      VisionConstants.kRobotToCam0);
   PhotonPoseEstimator photonEstimator1 = new PhotonPoseEstimator(FieldConstants.kTagLayout,
-      VisionConstants.kRobotToCamLeft);
+      VisionConstants.kRobotToCam1);
+  PhotonPoseEstimator photonEstimator2 = new PhotonPoseEstimator(FieldConstants.kTagLayout,
+      VisionConstants.kRobotToCam2);
   Matrix<N3, N1> kSingleTagStdDevs = VisionConstants.kSingleTagStdDevs;
   Matrix<N3, N1> kMultiTagStdDevs = VisionConstants.kMultiTagStdDevs;
-  private final Alert camera0Alert = new Alert("Camera 0 is not connected", AlertType.kWarning);
-  private final Alert camera1Alert = new Alert("Camera 1 is not connected", AlertType.kWarning);
+  private final Alert camera0Alert = new Alert("Camera" + VisionConstants.kCamera0Name + "is not connected",
+      AlertType.kWarning);
+  private final Alert camera1Alert = new Alert("Camera" + VisionConstants.kCamera1Name + "is not connected",
+      AlertType.kWarning);
+  private final Alert camera2Alert = new Alert("Camera" + VisionConstants.kCamera2Name + "is not connected",
+      AlertType.kWarning);
   private final CommandSwerveDrivetrain drivetrain;
 
   public Vision(CommandSwerveDrivetrain drivetrain) {
@@ -38,10 +45,12 @@ public class Vision extends SubsystemBase {
   public void periodic() {
     camera0Alert.set(!Camera0.isConnected());
     camera1Alert.set(!Camera1.isConnected());
+    camera2Alert.set(!Camera2.isConnected());
 
     // Process both cameras independently
     processCamera(Camera0, photonEstimator0);
     processCamera(Camera1, photonEstimator1);
+    processCamera(Camera2, photonEstimator2);
   }
 
   private void processCamera(PhotonCamera camera, PhotonPoseEstimator estimator) {
