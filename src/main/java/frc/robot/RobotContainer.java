@@ -26,10 +26,10 @@ public class RobotContainer {
   public final CommandSwerveDrivetrain drivetrain = TunerConstants.createDrivetrain();
   private DashBoard m_DashBoard = new DashBoard(drivetrain);
   private Vision m_Vision = new Vision(drivetrain);
-  private PathPlanner m_PathPlanner = new PathPlanner(drivetrain);
+  private PathPlanner m_PathPlanner = new PathPlanner(/* drivetrain */);
   private double MaxSpeed = 1 * TunerConstants.kSpeedAt12Volts.in(MetersPerSecond); // kSpeedAt12Volts desired top
                                                                                     // speed
-  private double MaxAngularRate = RotationsPerSecond.of(3 / 4).in(RadiansPerSecond); // 3/4 of a rotation per
+  private double MaxAngularRate = RotationsPerSecond.of(3.0 / 4.0).in(RadiansPerSecond); // 3/4 of a rotation per
   // second max
   // angular velocity
 

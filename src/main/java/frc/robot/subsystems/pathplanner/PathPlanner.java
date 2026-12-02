@@ -12,10 +12,10 @@ import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 
 public class PathPlanner extends SubsystemBase {
-  private final CommandSwerveDrivetrain drivetrain;
+  // private final CommandSwerveDrivetrain drivetrain;
 
-  public PathPlanner(CommandSwerveDrivetrain drivetrain) {
-    this.drivetrain = drivetrain;
+  public PathPlanner(/* CommandSwerveDrivetrain drivetrain */) {
+    // this.drivetrain = drivetrain;
 
     // RobotConfig config;
     // try {
