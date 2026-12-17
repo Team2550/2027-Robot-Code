@@ -25,8 +25,8 @@ public class DashBoard extends SubsystemBase {
   @Override
   public void periodic() {
     Pose2d robotPose = drivetrain.getState().Pose;
-    double x = robotPose.getX() - Units.inchesToMeters(34.0 / 2.0);
-    double y = robotPose.getY() - Units.inchesToMeters(38.0 / 2.0);
+    double x = robotPose.getX(); // - Units.inchesToMeters(34.0 / 2.0);
+    double y = robotPose.getY(); // - Units.inchesToMeters(38.0 / 2.0);
     Pose2d adjustedPose = new Pose2d(x, y, robotPose.getRotation());
     field.setRobotPose(adjustedPose);
   }
